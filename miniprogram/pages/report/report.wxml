@@ -1,0 +1,107 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">消费行为报告</view>
+    
+    <view wx:if="{{report}}" class="report-content">
+      <view class="report-header">
+        <text class="report-date">{{report.startDate}} 至 {{report.endDate}}</text>
+        <text class="report-week">第 {{report.weekNumber}} 周</text>
+      </view>
+
+      <view class="stat-card-grid">
+        <view class="stat-card">
+          <text class="stat-card-value">¥{{report.totalAmount}}</text>
+          <text class="stat-card-label">总消费金额</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-card-value">{{report.totalRecords}}</text>
+          <text class="stat-card-label">消费笔数</text>
+        </view>
+        <view class="stat-card {{report.impulsiveRate > 0.3 ? 'warning' : ''}}">
+          <text class="stat-card-value">{{(report.impulsiveRate * 100).toFixed(1)}}%</text>
+          <text class="stat-card-label">冲动消费比例</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state">
+      <icon type="info" size="50" color="#999999"/>
+      <text>暂无报告数据</text>
+      <text style="margin-top: 10rpx; font-size: 24rpx;">记录更多消费后即可生成报告</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{report && report.insights}}">
+    <view class="card-title">消费洞察</view>
+    <view class="insights-content">
+      <text>{{report.insights}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{report && report.categoryStats && report.categoryStats.categories}}">
+    <view class="card-title">品类分析</view>
+    <view wx:for="{{report.categoryStats.categories}}" wx:key="category" class="category-item">
+      <view class="category-header">
+        <text class="category-name">{{item.category}}</text>
+        <text class="category-amount">¥{{item.amount}}</text>
+      </view>
+      <view class="category-progress">
+        <view 
+          class="category-progress-bar" 
+          style="width: {{item.amount / maxCategoryAmount * 100}}%;"
+        ></view>
+      </view>
+      <view class="category-meta">
+        <text>{{item.count}} 笔</text>
+        <text>占比 {{(item.amount / totalCategoryAmount * 100).toFixed(1)}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{report && report.moodStats && report.moodStats.moods}}">
+    <view class="card-title">情绪消费分析</view>
+    <view class="mood-list">
+      <view wx:for="{{report.moodStats.moods}}" wx:key="mood" class="mood-item">
+        <view class="mood-info">
+          <text class="mood-badge mood-{{moodClassMap[item.mood]}}">{{item.mood}}</text>
+          <text class="mood-count">{{item.count}} 次消费</text>
+        </view>
+        <view class="mood-amount">
+          <text>¥{{item.totalAmount}}</text>
+          <text class="mood-avg">平均 ¥{{item.avgAmount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{report && report.moodSensitiveScenarios && report.moodSensitiveScenarios.scenarios}}">
+    <view class="card-title">情绪敏感场景</view>
+    <view class="scenario-list">
+      <view wx:for="{{report.moodSensitiveScenarios.scenarios}}" wx:key="mood" class="scenario-item warning">
+        <view class="scenario-header">
+          <text class="scenario-mood">{{item.mood}}</text>
+          <text class="scenario-rate">冲动率 {{(item.impulsiveRate * 100).toFixed(1)}}%</text>
+        </view>
+        <view class="scenario-detail">
+          <text>共 {{item.totalRecords}} 笔消费，其中 {{item.impulsiveCount}} 笔为冲动消费</text>
+        </view>
+        <view wx:if="{{item.topCategory}}" class="scenario-category">
+          <text>高发品类：{{item.topCategory}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{report && report.suggestions}}">
+    <view class="card-title">改善建议</view>
+    <view class="suggestions-content">
+      <text>{{report.suggestions}}</text>
+    </view>
+  </view>
+
+  <view class="action-area">
+    <button class="btn-primary" bindtap="generateReport">
+      生成最新报告
+    </button>
+  </view>
+</view>
