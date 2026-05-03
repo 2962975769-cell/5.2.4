@@ -1,0 +1,227 @@
+page {
+  background-color: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 28rpx;
+  color: #333333;
+  min-height: 100vh;
+}
+
+.container {
+  padding: 20rpx;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #5D8EF3 0%, #7B68EE 100%);
+  color: #ffffff;
+  border-radius: 50rpx;
+  padding: 24rpx 40rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+  border: none;
+}
+
+.btn-primary:active {
+  opacity: 0.8;
+}
+
+.btn-secondary {
+  background-color: #f0f2f5;
+  color: #666666;
+  border-radius: 50rpx;
+  padding: 24rpx 40rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+  border: none;
+}
+
+.input-group {
+  margin-bottom: 30rpx;
+}
+
+.input-label {
+  display: block;
+  font-size: 28rpx;
+  color: #666666;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.input-field {
+  width: 100%;
+  height: 88rpx;
+  background-color: #f7f8fa;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: #333333;
+  box-sizing: border-box;
+}
+
+.selector-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.selector-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 32rpx;
+  background-color: #f7f8fa;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+  color: #666666;
+  transition: all 0.3s;
+}
+
+.selector-item.active {
+  background: linear-gradient(135deg, #5D8EF3 0%, #7B68EE 100%);
+  color: #ffffff;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f2f5;
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+.stat-label {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.stat-value {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.highlight {
+  color: #FF6B6B;
+  font-weight: 600;
+}
+
+.success-highlight {
+  color: #52C41A;
+  font-weight: 600;
+}
+
+.divider {
+  height: 1rpx;
+  background-color: #f0f2f5;
+  margin: 20rpx 0;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+  color: #999999;
+}
+
+.empty-state icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-state text {
+  font-size: 28rpx;
+}
+
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+.fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: 120rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #5D8EF3 0%, #7B68EE 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(93, 142, 243, 0.4);
+  z-index: 100;
+}
+
+.fab icon {
+  font-size: 48rpx;
+  color: #ffffff;
+}
+
+.mood-happy {
+  background-color: #FFE066;
+  color: #FF9800;
+}
+
+.mood-tired {
+  background-color: #E8E8E8;
+  color: #666666;
+}
+
+.mood-anxious {
+  background-color: #FFD6D6;
+  color: #FF4D4F;
+}
+
+.mood-bored {
+  background-color: #E6F7FF;
+  color: #1890FF;
+}
+
+.mood-excited {
+  background-color: #FFE5D9;
+  color: #FA8C16;
+}
+
+.mood-angry {
+  background-color: #FFCCC5;
+  color: #F5222D;
+}
+
+.mood-calm {
+  background-color: #D9F7BE;
+  color: #52C41A;
+}
+
+.mood-sad {
+  background-color: #D6E4FF;
+  color: #597EF7;
+}
+
+.mood-other {
+  background-color: #F0F0F0;
+  color: #8C8C8C;
+}

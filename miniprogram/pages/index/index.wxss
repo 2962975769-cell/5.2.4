@@ -1,0 +1,82 @@
+.record-item {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f2f5;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.record-category {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  padding: 8rpx 20rpx;
+  background-color: #f0f5ff;
+  border-radius: 8rpx;
+}
+
+.record-category.impulsive {
+  background-color: #fff2f0;
+  color: #ff4d4f;
+}
+
+.record-amount {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.record-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.record-mood {
+  font-size: 24rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 4rpx;
+  font-weight: 500;
+}
+
+.record-time {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.record-prediction {
+  margin-top: 12rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.prediction-label {
+  font-size: 24rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 4rpx;
+  font-weight: 500;
+}
+
+.prediction-label.warning {
+  background-color: #fff2f0;
+  color: #ff4d4f;
+}
+
+.prediction-label.success {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.prediction-confidence {
+  font-size: 24rpx;
+  color: #999999;
+}

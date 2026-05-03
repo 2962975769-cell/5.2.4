@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">消费概览</view>
+    <view class="stat-row">
+      <text class="stat-label">本月消费</text>
+      <text class="stat-value highlight">¥{{summary.totalAmount}}</text>
+    </view>
+    <view class="stat-row">
+      <text class="stat-label">消费笔数</text>
+      <text class="stat-value">{{summary.totalRecords}} 笔</text>
+    </view>
+    <view class="stat-row">
+      <text class="stat-label">冲动消费</text>
+      <text class="stat-value {{summary.impulsiveRate > 0.3 ? 'highlight' : ''}}">
+        {{(summary.impulsiveRate * 100).toFixed(1)}}%
+      </text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">最近消费记录</view>
+    <view wx:if="{{records.length > 0}}">
+      <view wx:for="{{records}}" wx:key="id" class="record-item" bindtap="viewRecord" data-id="{{item.id}}">
+        <view class="record-header">
+          <view class="record-category {{item.predictionResult === '冲动消费' ? 'impulsive' : ''}}">
+            {{item.category}}
+          </view>
+          <view class="record-amount">¥{{item.amount}}</view>
+        </view>
+        <view class="record-detail">
+          <view class="record-mood mood-{{moodMap[item.mood]}}">{{item.mood}}</view>
+          <view class="record-time">{{formatTime(item.consumptionTime)}}</view>
+        </view>
+        <view class="record-prediction" wx:if="{{item.predictionResult}}">
+          <text class="prediction-label {{item.predictionResult === '冲动消费' ? 'warning' : 'success'}}">
+            {{item.predictionResult}}
+          </text>
+          <text class="prediction-confidence">
+            置信度 {{(item.predictionConfidence * 100).toFixed(1)}}%
+          </text>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-state">
+      <icon type="info" size="50" color="#999999"/>
+      <text>暂无消费记录，快去记账吧！</text>
+    </view>
+  </view>
+
+  <view class="fab" bindtap="goToRecord">
+    <icon type="add" size="30"/>
+  </view>
+</view>

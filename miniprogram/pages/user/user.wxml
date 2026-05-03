@@ -1,0 +1,103 @@
+<view class="container">
+  <view class="user-card">
+    <view class="user-info" wx:if="{{userInfo}}">
+      <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"/>
+      <view class="user-detail">
+        <text class="user-name">{{userInfo.nickName}}</text>
+        <text class="user-status">已登录</text>
+      </view>
+    </view>
+    <view class="user-info" wx:else bindtap="doLogin">
+      <view class="user-avatar placeholder">
+        <icon type="user" size="50" color="#cccccc"/>
+      </view>
+      <view class="user-detail">
+        <text class="user-name placeholder">点击登录</text>
+        <text class="user-status">登录后使用完整功能</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">消费统计</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-number">{{stats.totalRecords}}</text>
+        <text class="stat-label">总记录数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number">¥{{stats.totalAmount}}</text>
+        <text class="stat-label">总消费金额</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number {{stats.impulsiveRate > 0.3 ? 'highlight' : ''}}">
+          {{(stats.impulsiveRate * 100).toFixed(1)}}%
+        </text>
+        <text class="stat-label">冲动率</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="menu-list">
+      <view class="menu-item" bindtap="goToTraining">
+        <view class="menu-left">
+          <text class="menu-icon">📊</text>
+          <text class="menu-text">模型训练记录</text>
+        </view>
+        <view class="menu-right">
+          <icon type="right" size="16" color="#cccccc"/>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view class="menu-item" bindtap="triggerTraining">
+        <view class="menu-left">
+          <text class="menu-icon">🔄</text>
+          <text class="menu-text">立即训练模型</text>
+        </view>
+        <view class="menu-right">
+          <icon type="right" size="16" color="#cccccc"/>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view class="menu-item" bindtap="clearCache">
+        <view class="menu-left">
+          <text class="menu-icon">🗑️</text>
+          <text class="menu-text">清除缓存</text>
+        </view>
+        <view class="menu-right">
+          <text class="cache-size">{{cacheSize}}</text>
+          <icon type="right" size="16" color="#cccccc"/>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="menu-list">
+      <view class="menu-item" bindtap="showAbout">
+        <view class="menu-left">
+          <text class="menu-icon">ℹ️</text>
+          <text class="menu-text">关于我们</text>
+        </view>
+        <view class="menu-right">
+          <icon type="right" size="16" color="#cccccc"/>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view class="menu-item" bindtap="showFeedback">
+        <view class="menu-left">
+          <text class="menu-icon">💬</text>
+          <text class="menu-text">意见反馈</text>
+        </view>
+        <view class="menu-right">
+          <icon type="right" size="16" color="#cccccc"/>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="version-info">
+    <text>智能消费复盘助手 v1.0.0</text>
+  </view>
+</view>

@@ -1,0 +1,114 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">记录消费</view>
+    
+    <view class="input-group">
+      <label class="input-label">消费金额（元）</label>
+      <input 
+        class="input-field" 
+        type="digit" 
+        placeholder="请输入消费金额" 
+        value="{{formData.amount}}"
+        bindinput="onInputAmount"
+      />
+    </view>
+
+    <view class="input-group">
+      <label class="input-label">消费品类</label>
+      <view class="selector-list">
+        <view 
+          wx:for="{{categories}}" 
+          wx:key="value"
+          class="selector-item {{formData.category === item.value ? 'active' : ''}}"
+          bindtap="selectCategory"
+          data-value="{{item.value}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="input-group">
+      <label class="input-label">是否计划内</label>
+      <view class="selector-list">
+        <view 
+          class="selector-item {{formData.isPlanned === true ? 'active' : ''}}"
+          bindtap="selectIsPlanned"
+          data-value="{{true}}"
+        >
+          计划内
+        </view>
+        <view 
+          class="selector-item {{formData.isPlanned === false ? 'active' : ''}}"
+          bindtap="selectIsPlanned"
+          data-value="{{false}}"
+        >
+          计划外
+        </view>
+      </view>
+    </view>
+
+    <view class="input-group">
+      <label class="input-label">当下心情</label>
+      <view class="selector-list">
+        <view 
+          wx:for="{{moods}}" 
+          wx:key="value"
+          class="selector-item {{formData.mood === item.value ? 'active' : ''}}"
+          bindtap="selectMood"
+          data-value="{{item.value}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="input-group">
+      <label class="input-label">备注（可选）</label>
+      <textarea 
+        class="input-field" 
+        placeholder="添加备注信息..." 
+        value="{{formData.description}}"
+        bindinput="onInputDescription"
+        style="height: 160rpx; padding-top: 20rpx;"
+      />
+    </view>
+
+    <button class="btn-primary" bindtap="submitRecord" disabled="{{submitting}}">
+      {{submitting ? '提交中...' : '保存记录'}}
+    </button>
+  </view>
+
+  <view class="card" wx:if="{{predictionResult}}">
+    <view class="card-title">智能分析结果</view>
+    
+    <view class="prediction-card {{predictionResult.isImpulsive ? 'warning' : 'success'}}">
+      <view class="prediction-title">
+        <text class="prediction-icon">{{predictionResult.isImpulsive ? '⚠️' : '✓'}}</text>
+        <text class="prediction-result">{{predictionResult.result}}</text>
+      </view>
+      <view class="prediction-confidence">
+        置信度：{{(predictionResult.confidence * 100).toFixed(1)}}%
+      </view>
+    </view>
+
+    <view class="prediction-detail" wx:if="{{predictionResult.reason}}">
+      <view class="detail-title">分析原因</view>
+      <view class="detail-content">{{predictionResult.reason}}</view>
+    </view>
+
+    <view class="prediction-detail" wx:if="{{predictionResult.suggestion}}">
+      <view class="detail-title">温馨建议</view>
+      <view class="detail-content suggestion">{{predictionResult.suggestion}}</view>
+    </view>
+
+    <view class="action-buttons">
+      <button class="btn-secondary" bindtap="saveWithFeedback" data-is-impulsive="true">
+        标记为冲动消费
+      </button>
+      <button class="btn-secondary" bindtap="saveWithFeedback" data-is-impulsive="false">
+        标记为理性消费
+      </button>
+    </view>
+  </view>
+</view>

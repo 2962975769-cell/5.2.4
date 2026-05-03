@@ -1,0 +1,117 @@
+.training-item {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f2f5;
+}
+
+.training-item:last-child {
+  border-bottom: none;
+}
+
+.training-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.training-time {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+}
+
+.training-status {
+  font-size: 24rpx;
+  color: #52c41a;
+  background-color: #f6ffed;
+  padding: 6rpx 16rpx;
+  border-radius: 4rpx;
+}
+
+.training-stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 16rpx 0;
+  background-color: #f7f8fa;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.training-stats .stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.training-stats .stat-label {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.training-stats .stat-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.training-stats .stat-value.success {
+  color: #52c41a;
+}
+
+.training-metrics {
+  background-color: #f0f5ff;
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #d6e4ff;
+}
+
+.metric-row:last-child {
+  border-bottom: none;
+}
+
+.metric-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.metric-value {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #5D8EF3;
+}
+
+.model-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-section {
+  padding: 16rpx 0;
+}
+
+.info-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 12rpx;
+}
+
+.info-content {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.action-area {
+  margin-top: 40rpx;
+  padding-bottom: 40rpx;
+}
