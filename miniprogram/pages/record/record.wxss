@@ -1,0 +1,81 @@
+.prediction-card {
+  padding: 30rpx;
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.prediction-card.warning {
+  background-color: #fff2f0;
+  border: 2rpx solid #ffccc7;
+}
+
+.prediction-card.success {
+  background-color: #f6ffed;
+  border: 2rpx solid #b7eb8f;
+}
+
+.prediction-title {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.prediction-icon {
+  font-size: 48rpx;
+}
+
+.prediction-result {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.prediction-card.warning .prediction-result {
+  color: #ff4d4f;
+}
+
+.prediction-card.success .prediction-result {
+  color: #52c41a;
+}
+
+.prediction-confidence {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.prediction-detail {
+  margin-bottom: 24rpx;
+}
+
+.detail-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 12rpx;
+}
+
+.detail-content {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.6;
+  padding: 20rpx;
+  background-color: #f7f8fa;
+  border-radius: 12rpx;
+}
+
+.detail-content.suggestion {
+  background-color: #e6f7ff;
+  color: #1890ff;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.action-buttons .btn-secondary {
+  flex: 1;
+  font-size: 26rpx;
+  padding: 20rpx;
+}

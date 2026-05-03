@@ -1,0 +1,95 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">模型训练记录</view>
+    
+    <view wx:if="{{trainingRecords.length > 0}}">
+      <view wx:for="{{trainingRecords}}" wx:key="id" class="training-item">
+        <view class="training-header">
+          <text class="training-time">{{formatTime(item.trainingTime)}}</text>
+          <text class="training-status">完成</text>
+        </view>
+        <view class="training-stats">
+          <view class="stat-item">
+            <text class="stat-label">训练样本</text>
+            <text class="stat-value">{{item.trainingRecords}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-label">测试样本</text>
+            <text class="stat-value">{{item.testRecords}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-label">准确率</text>
+            <text class="stat-value {{item.accuracy >= 0.8 ? 'success' : ''}}">
+              {{item.accuracy ? (item.accuracy * 100).toFixed(1) + '%' : '--'}}
+            </text>
+          </view>
+        </view>
+        <view class="training-metrics" wx:if="{{item.precision || item.recall || item.f1Score}}">
+          <view class="metric-row">
+            <text class="metric-label">精确率</text>
+            <text class="metric-value">{{item.precision ? (item.precision * 100).toFixed(1) + '%' : '--'}}</text>
+          </view>
+          <view class="metric-row">
+            <text class="metric-label">召回率</text>
+            <text class="metric-value">{{item.recall ? (item.recall * 100).toFixed(1) + '%' : '--'}}</text>
+          </view>
+          <view class="metric-row">
+            <text class="metric-label">F1分数</text>
+            <text class="metric-value">{{item.f1Score ? (item.f1Score * 100).toFixed(1) + '%' : '--'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state">
+      <icon type="info" size="50" color="#999999"/>
+      <text>暂无训练记录</text>
+      <text style="margin-top: 10rpx; font-size: 24rpx;">
+        积累足够的标记数据后（至少10条），系统会自动训练模型
+      </text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">模型说明</view>
+    <view class="model-info">
+      <view class="info-section">
+        <text class="info-title">算法类型</text>
+        <text class="info-content">朴素贝叶斯分类器 (Naive Bayes)</text>
+      </view>
+      <view class="divider"></view>
+      <view class="info-section">
+        <text class="info-title">机器学习库</text>
+        <text class="info-content">Smile ML Library</text>
+      </view>
+      <view class="divider"></view>
+      <view class="info-section">
+        <text class="info-title">训练触发条件</text>
+        <text class="info-content">
+          • 每周定时自动训练（凌晨3点）
+          • 至少需要10条已标记的消费记录
+          • 用户可在"我的"页面手动触发训练
+        </text>
+      </view>
+      <view class="divider"></view>
+      <view class="info-section">
+        <text class="info-title">预测特征</text>
+        <text class="info-content">
+          • 消费金额（归一化处理）
+          • 是否计划内消费
+          • 消费品类
+          • 消费时的心情
+          • 情绪冲动风险指数
+          • 品类冲动风险指数
+          • 情绪-品类交叉特征
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-area">
+    <button class="btn-primary" bindtap="triggerTraining">
+      立即训练模型
+    </button>
+  </view>
+</view>
