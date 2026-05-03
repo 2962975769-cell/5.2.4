@@ -1,11 +1,11 @@
 package com.smart.consumption.service;
 
 import com.smart.consumption.dto.ConsumptionRecordDTO;
+import com.smart.consumption.dto.ConsumptionStatisticsDTO;
 import com.smart.consumption.dto.PredictionResultDTO;
 import com.smart.consumption.entity.ConsumptionRecord;
 import com.smart.consumption.entity.User;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 public interface PredictionService {
@@ -17,4 +17,6 @@ public interface PredictionService {
     boolean hasModelForUser(User user);
     
     void clearModel(User user);
+    
+    ConsumptionStatisticsDTO calculateRecent7DaysStats(User user, List<ConsumptionRecord> records);
 }
